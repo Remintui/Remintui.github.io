@@ -74,6 +74,10 @@
   .facts .me{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:12px;margin-bottom:14px;display:block}
 
   /* STATS */
+  .now{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14.5px;color:var(--muted)}
+  .now b{color:var(--text)}
+  .now:hover{border-color:var(--brand)}
+  .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2);flex:none}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
   .stat b{font-size:30px;display:block;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -212,6 +216,7 @@
     </div>
   </div>
 
+  <a href="#projects" class="now reveal"><span class="dot"></span><b>Now building:</b> Watchman AI, an AI-run home security system with local-first hub, safety-railed AI agents and auto-deployed AWS demo →</a>
   <div class="stats reveal">
     <div class="stat"><b>15+</b><span>Years in enterprise tech</span></div>
     <div class="stat"><b>2,000+</b><span>Fortune 500 escalations at Microsoft</span></div>
@@ -266,6 +271,7 @@
       <button class="chip" data-f="saas">SaaS</button>
       <button class="chip" data-f="fintech">Fintech</button>
       <button class="chip" data-f="media">Media</button>
+      <button class="chip" data-f="iot">IoT / Security</button>
       <button class="chip" data-f="live">Live</button>
     </div>
     <div class="grid" id="grid"></div>
@@ -288,7 +294,7 @@
     <div class="sec-head"><div><div class="tag">05 · Career</div><h2>Experience</h2></div></div>
     <div class="timeline">
       <div class="tl"><div class="when">2018 – 2026</div><h4>Microsoft — Support Escalation Engineer, Azure Linux &amp; Cloud Infrastructure</h4><p>Led complex escalations for enterprise customers running business-critical Linux on Azure. Root-cause analysis across Azure VMs, RHEL, SLES, Ubuntu, networking, DNS, identity (Entra ID, PAM, SSSD, Kerberos, LDAP, OpenSSH), storage and VM provisioning. Found 3 security bugs in Entra ID SSH login on RHEL (including an SELinux policy gap) and wrote workaround guides other engineers used with customers. Tested 5 products with product teams before release. Azure Linux Academy trainer.</p></div>
-      <div class="tl"><div class="when">2017 – PRESENT</div><h4>RemiRose Corporation — Technical Program Lead &amp; Principal Technology Consultant</h4><p>Lead product strategy, design and delivery for four AI products, hands-on with Claude Code and OpenAI Codex; AI agents in CI pipelines with automated tests and evaluation gates. Built internal tooling adopted by engineers and subcontractors, and set standards for AI-assisted engineering. Analyze RFPs/RFQs and develop proposals for public-sector opportunities.</p></div>
+      <div class="tl"><div class="when">2017 – PRESENT</div><h4>RemiRose Corporation — Technical Program Lead &amp; Principal Technology Consultant</h4><p>Lead product strategy, design and delivery for AI products including FlowOps AI and Watchman AI, hands-on with Claude Code and OpenAI Codex; AI agents in CI pipelines with automated tests and evaluation gates. Built internal tooling adopted by engineers and subcontractors, and set standards for AI-assisted engineering. Analyze RFPs/RFQs and develop proposals for public-sector opportunities.</p></div>
       <div class="tl"><div class="when">2019 – PRESENT</div><h4><a href="https://frwm.org" target="_blank" rel="noopener" style="color:var(--brand)">Freedom Worldwide Mission</a> — Program &amp; Operations Lead / Lead Pastor</h4><p>Lead the ministry: preaching and teaching, program planning, volunteer coordination, communications, digital initiatives and community programs. <a href="https://frwm.org" target="_blank" rel="noopener" style="color:var(--brand)">frwm.org →</a></p></div>
       <div class="tl"><div class="when">2017 – 2018</div><h4>Trinitech Consulting — Lead Multiplatform Systems Administrator</h4><p>Enterprise Linux and infrastructure administration: configuration, access, networking, security, monitoring and operations.</p></div>
       <div class="tl"><div class="when">2012 – 2017</div><h4>Torchlight Consulting — Lead Systems Administrator</h4><p>Systems administration and infrastructure support across servers, workstations, networks, applications and user access.</p></div>
@@ -332,6 +338,9 @@
 <script>
 /* ===== EDIT YOUR CONTENT HERE ===== */
 const PROJECTS = [
+  {e:"🛡️",t:"Watchman AI — AI Home Security (current project)",tags:["ai","iot"],s:"Building now",u:"",
+   d:"AI-run home security: cameras, smart locks, video doorbell, garage door (any opener), sensors, smoke/CO and siren. AI agents triage camera events, run the escalation ladder (app → SMS → calls → professional dispatch), onboard cameras and watch device health. Safety rules are enforced in code and audited: agents can escalate but never disarm, unlock or open the garage. Trusted arrival needs face + phone; client-set duress PIN silently dispatches. Local-first hub (Frigate + OpenVINO) with an AWS cloud demo deployed by GitHub Actions on every push.",
+   k:["Python","FastAPI","Claude Haiku & Sonnet","Frigate","OpenVINO","Home Assistant","Z-Wave/Zigbee","SQLite + Litestream","AWS EC2 · S3 · SSM · CloudFront","GitHub OIDC CI/CD","Twilio","Noonlight"]},
   {e:"⚡",t:"FlowOps AI",tags:["ai","saas","live"],s:"Live on AWS",u:"",links:[["Website","https://flowopai.com"],["Client Portal","https://portal.flowopai.com"]],
    d:"Eleven-agent AI workforce for service businesses, from first inquiry to referral. One voice agent calls new leads within minutes and books appointments; ten background agents run intake, follow-up, onboarding, client service, reviews, marketing, prospecting, compliance and reporting. First deployment: an insurance agency. Launch gated on 45 safety-rule tests and 29 end-to-end checks; consent, calling-hour and opt-out rules enforced as fail-closed database checks.",
    k:["n8n","PostgreSQL","Vapi","GoHighLevel","AWS EC2 + SSM","Parameter Store","S3"]},
